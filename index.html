@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="hearts"></div>
+<div id="passwordScreen" class="screen password-screen active">
+    <img src="images/WhatsApp Image 2025-08-22 at 2.58.01 AM (1).jpeg"
+    alt="Imagen Decorativa"
+    class="password-img"
+    style="width: 300px;height: auto;">
+    <h2>🔒 Ingresa la contraseña</h2>
+    <div class="input-display" id="inputDisplay">....</div>
+    <div class="keypad">
+        <button class="key" onclick="enterDigit('1')">1</button>
+        <button class="key" onclick="enterDigit('2')">2</button>
+        <button class="key" onclick="enterDigit('3')">3</button>
+        <button class="key" onclick="enterDigit('4')">4</button>
+        <button class="key" onclick="enterDigit('5')">5</button>
+        <button class="key" onclick="enterDigit('6')">6</button>
+        <button class="key" onclick="enterDigit('7')">7</button>
+        <button class="key" onclick="enterDigit('8')">8</button>
+        <button class="key" onclick="enterDigit('9')">9</button>
+        <button class="key" onclick="checkPassword()">✔</button>
+        <button class="key" onclick="enterDigit('0')">0</button>
+        <button class="key" onclick="clearInput()">⌫</button>
+        </div>
+    </div> 
+    <div id="notepadScreen" class="screen">
+        <div class="notepad" style="text-align: center;">
+            <video src="videos/Porque todas las pequeñas cosas que haces...  New West - Those Eyes (Traducida al Español + Lyrics).mp4"
+           controls 
+           width="100%" 
+           style="max-width: 400px; border-radius: 15px; margin-bottom: 20px;">
+            Tu navegador no soporta el video.
+         </video>
+            <h3 style="text-align:left;margin-bottom:0;">📅 22 Agosto 2025</h3>
+            <h4 style="text-align: left; margin-top: 0;">💌 Mi Querida Pamela</h4>
+            <p style="text-align: justify;">
+                Pamela, mi futura enamorada jajaja, bueno quiero que decirte que te quiero mucho y
+                que me haces muy feliz, cada momento a tu lado es especial y unico. Eres una persona increible
+                y me siento afortunado de tenerte en mi vida. Gracias por ser como eres y por hacerme sonreir todos los dias.
+            </p>
+            <p style="text-align: justify;">
+                te quiero mucho, y espero que podamos seguir compartiendo momentos maravillosos juntos.
+                con todo mi amor, a tu lado aprendo cada dia mas. Eres mi inspiracion y mi fuerza.
+                te quiero con todo mi corazon, Nunca dudes de mi cariño que te tengo hacia a ti.
+            </p>
+            <p style="text-align: justify;">
+                Nose como explicarlo, mi corazon se acelera cada vez que te veo y mi mente se llena de pensamientos
+                sobre ti. Eres la persona que me hace sentir vivo y completo. No puedo imaginar mi vida sin ti.
+            </p>
+            <p style="text-align: justify;">
+                Te ADOROOOO profundamente. ♡
+            </p>
+             <button class="back-btn" onclick="goBack()">🔙 Inicio</button>
+             </div>
+    </div>
+    <script>
+         function crearCorazones() {
+    const heartsContainer = document.querySelector('.hearts');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 8000);
+    }, 500);
+  }
+  crearCorazones();
+  const correctPassword = '1234';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+      updateDisplay();
+      }
+  }
+  function deleteLast() {
+    input = input.slice(0, -1);
+    updateDisplay();
+  }
+   function updateDisplay() {
+    document.getElementById('inputDisplay').textContent = input.padEnd(4, '•');
+  }
+   function checkPassword() {
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        updateDisplay();
+      }
+    } else {
+      alert('Debes ingresar los 4 dígitos.');
+    }
+  }
+  function goBack() {
+    document.getElementById('notepadScreen').classList.remove('active');
+    document.getElementById('passwordScreen').classList.add('active');
+    input = '';
+    updateDisplay();
+  }
+    </script>
+</body>
+</html>
